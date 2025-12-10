@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "step-counter",
-    "slug": "step-counter",
+    "name": "Stepi",
+    "slug": "stepi",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "stepcounter",
+    "scheme": "stepi",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
