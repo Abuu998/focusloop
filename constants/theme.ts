@@ -1,11 +1,16 @@
 import { colors } from "./colors";
 
 export const theme = {
-  background: colors.teal[950],
-  text: colors.teal[100],
-  primary: colors.teal[700],
-  secondary: colors.teal[900],
-  border: colors.teal[700],
-  icon: colors.teal[400],
-  muted: colors.teal[800],
-};
+  background: colors.gray950,
+  surface: colors.gray900,
+  surfaceSecondary: colors.gray850,
+
+  textPrimary: colors.gray100,
+  textSecondary: colors.gray400,
+  textMuted: colors.gray500,
+
+  accent: colors.blue500,
+
+  success: colors.green500,
+  danger: colors.red500,
+} as const;

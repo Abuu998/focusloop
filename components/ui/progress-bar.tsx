@@ -1,6 +1,5 @@
 import { View, Text, StyleSheet } from "react-native";
 import Svg, { Circle } from "react-native-svg";
-import type { State } from "../steps-counter";
 import Animated, {
   useSharedValue,
   useAnimatedProps,
@@ -10,7 +9,7 @@ import { useEffect } from "react";
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 type CircularProgressBarProps = {
-  state: State;
+  progress: number;
   radius?: number | undefined;
   strokeWidth?: number | undefined;
   backgroundColor?: string | undefined;
@@ -18,7 +17,7 @@ type CircularProgressBarProps = {
 };
 
 export function CircularProgressBar({
-  state,
+  progress = 0.45,
   radius = 100,
   strokeWidth = 10,
   backgroundColor = "#E0E0E0",
@@ -28,10 +27,10 @@ export function CircularProgressBar({
   const animatedProgress = useSharedValue(0);
 
   useEffect(() => {
-    animatedProgress.value = withTiming(state.progress / 100, {
+    animatedProgress.value = withTiming(progress / 100, {
       duration,
     });
-  }, [state.progress, state.steps]);
+  }, [progress]);
 
   const animatedProps = useAnimatedProps(() => {
     const strokeDashoffset = circumference * (1 - animatedProgress.value);
@@ -58,7 +57,7 @@ export function CircularProgressBar({
           cy={radius}
           r={radius - strokeWidth / 2}
           fill="transparent"
-          stroke={state.progress / 100 >= 0.5 ? "green" : "red"}
+          stroke={progress / 100 >= 0.5 ? "green" : "red"}
           strokeWidth={strokeWidth}
           strokeDasharray={circumference}
           animatedProps={animatedProps}
@@ -69,7 +68,7 @@ export function CircularProgressBar({
       <View style={styles.textContainer}>
         <View>
           <Text style={{ color: "white", fontSize: 55, fontWeight: "bold" }}>
-            {`${state.steps.toLocaleString(undefined)}`}
+            {`${progress.toLocaleString(undefined)}`}
           </Text>
           <Text style={{ color: "grey", fontSize: 16, textAlign: "center" }}>
             Steps

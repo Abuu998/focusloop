@@ -3,7 +3,6 @@ import { size } from "@/constants/sizes";
 import { theme } from "@/constants/theme";
 import { StyleSheet, View, Text } from "react-native";
 import { format, startOfToday } from "date-fns";
-import { StepsCounter } from "@/components/steps-counter";
 
 export default function Index() {
   return (
@@ -31,9 +30,10 @@ export default function Index() {
           </MyText>
         </View>
       </View>
-      <View style={[styles.welcome]}>
-        <StepsCounter />
-      </View>
+      <View style={[styles.welcome]}>{/*{ Dont Know }*/}</View>
+      <Text style={{ margin: 20, color: theme.text }}>
+        Well This is frustrating!!!
+      </Text>
     </MyView>
   );
 }
