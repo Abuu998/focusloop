@@ -1,16 +1,39 @@
 import { MyText, MyView } from "@/components/defaults";
+import { size } from "@/constants/sizes";
 import { theme } from "@/constants/theme";
-import { StyleSheet, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { StyleSheet, View, Text } from "react-native";
+import { format, startOfToday } from "date-fns";
+import { StepsCounter } from "@/components/steps-counter";
 
 export default function Index() {
   return (
     <MyView style={styles.container}>
-      <SafeAreaView>
+      <View style={styles.welcomeSec}>
         <View style={styles.welcome}>
-          <MyText>Edit app/index.tsx to edit this screen.</MyText>
+          <MyText
+            style={{
+              color: "white",
+              fontSize: size.text.xl,
+              fontWeight: "bold",
+            }}
+          >
+            Welcome back, 👋🏽
+          </MyText>
+          <MyText style={{ color: theme.text }}>abu@abu.com</MyText>
+          <MyText
+            style={{
+              color: "white",
+              fontSize: size.text.base,
+              marginTop: 20,
+            }}
+          >
+            Today: {format(startOfToday(), "dd MMM yyyy")}
+          </MyText>
         </View>
-      </SafeAreaView>
+      </View>
+      <View style={[styles.welcome]}>
+        <StepsCounter />
+      </View>
     </MyView>
   );
 }
@@ -19,11 +42,17 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
+  welcomeSec: {
+    paddingBlock: 20,
+    borderBottomStartRadius: 25,
+    borderBottomEndRadius: 25,
+    backgroundColor: theme.primary,
+  },
   welcome: {
-    margin: 20,
-    padding: 20,
-    borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: 8,
+    // paddingBlock: 20,
+    paddingTop: 30,
+    marginInline: 20,
+    // borderWidth: 1,
+    // borderColor: theme.border,
   },
 });

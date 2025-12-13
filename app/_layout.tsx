@@ -3,18 +3,38 @@ import { Tabs } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { StyleSheet } from "react-native";
 import { size } from "@/constants/sizes";
+import * as SplashScreen from "expo-splash-screen";
+import { useEffect, useState } from "react";
+
+SplashScreen.setOptions({ fade: true });
+
+SplashScreen.preventAutoHideAsync();
 
 export default function Layout() {
+  const [isReady, setIsReady] = useState(false);
+
+  useEffect(() => {
+    setIsReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (isReady) {
+      SplashScreen.hide();
+    }
+  }, [isReady]);
+
+  if (!isReady) {
+    return null;
+  }
+
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
         tabBarStyle: styles.tabBarStyle,
         tabBarActiveTintColor: theme.text,
-        tabBarInactiveTintColor: theme.border,
+        tabBarInactiveTintColor: theme.primary,
         tabBarShowLabel: false,
-        // tabBarLabelStyle: styles.tabBarLabel,
-        // tabBarIconStyle: styles.tabBarIcon,
       }}
     >
       <Tabs.Screen
