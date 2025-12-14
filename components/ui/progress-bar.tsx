@@ -8,10 +8,13 @@ import Animated, {
 import { useEffect } from "react";
 import { size } from "@/constants/sizes";
 import { theme } from "@/constants/theme";
+import { useLiveQuery } from "drizzle-orm/expo-sqlite";
+import { useDatabase } from "@/context/database";
+import { getMinutes } from "date-fns";
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 type CircularProgressBarProps = {
-  progress?: number;
+  current?: number;
   radius?: number | undefined;
   strokeWidth?: number | undefined;
   backgroundColor?: string | undefined;
@@ -19,7 +22,7 @@ type CircularProgressBarProps = {
 };
 
 export function CircularProgressBar({
-  progress = 67,
+  current = 67,
   radius = 80,
   strokeWidth = 10,
   backgroundColor = theme.textMuted,
@@ -27,6 +30,12 @@ export function CircularProgressBar({
 }: CircularProgressBarProps) {
   const circumference = 2 * Math.PI * radius;
   const animatedProgress = useSharedValue(0);
+  const { db } = useDatabase();
+  const { data: settings } = useLiveQuery(db.query.settings.findFirst());
+  const totalMinutes = settings?.dailyGoalMinutes
+    ? settings.dailyGoalMinutes
+    : 0;
+  const progress = Math.round((current * 100) / totalMinutes);
 
   useEffect(() => {
     animatedProgress.value = withTiming(progress / 100, {

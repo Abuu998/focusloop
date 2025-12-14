@@ -23,11 +23,6 @@ export default function Index() {
       <View style={styles.welcomeSec}>
         <View style={styles.welcome}>
           <TimerDisplay />
-
-          <View style={{ marginTop: 50 }}>
-            <CircularProgressBar />
-          </View>
-
           <View style={{ marginTop: 50 }}>
             {!data?.activeSessionId ? (
               <TextButton>Start Focus</TextButton>
