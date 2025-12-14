@@ -8,7 +8,7 @@ export default function Profile() {
     <MyView style={styles.container}>
       <SafeAreaView>
         <View style={styles.welcome}>
-          <MyText style={{ color: theme.textPrimary }}>Profile.</MyText>
+          <MyText style={{ color: theme.textPrimary }}>Settings.</MyText>
         </View>
       </SafeAreaView>
     </MyView>

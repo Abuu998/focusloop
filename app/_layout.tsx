@@ -53,6 +53,7 @@ export default function Layout() {
   return (
     <DatabaseProvider>
       <Tabs
+        initialRouteName="index"
         screenOptions={{
           headerShown: false,
           tabBarStyle: styles.tabBarStyle,
@@ -62,12 +63,12 @@ export default function Layout() {
         }}
       >
         <Tabs.Screen
-          name="index"
+          name="stats"
           options={{
-            title: "Home",
+            title: "Stats",
             tabBarIcon: ({ focused, color, size }) => (
               <Ionicons
-                name={focused ? "home" : "home-outline"}
+                name={focused ? "stats-chart" : "stats-chart-outline"}
                 color={color}
                 size={size}
               />
@@ -75,12 +76,12 @@ export default function Layout() {
           }}
         />
         <Tabs.Screen
-          name="stats"
+          name="index"
           options={{
-            title: "Stats",
+            title: "Home",
             tabBarIcon: ({ focused, color, size }) => (
               <Ionicons
-                name={focused ? "stats-chart" : "stats-chart-outline"}
+                name={focused ? "home" : "home-outline"}
                 color={color}
                 size={size}
               />

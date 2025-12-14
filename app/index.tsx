@@ -29,7 +29,7 @@ export default function Index() {
           </View>
 
           <View style={{ marginTop: 50 }}>
-            {!data ? (
+            {!data?.activeSessionId ? (
               <TextButton>Start Focus</TextButton>
             ) : (
               <TextButton backgroundColor={theme.danger}>Stop</TextButton>

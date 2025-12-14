@@ -20,14 +20,14 @@ export default function TodaySessions() {
     <MyView style={styles.container}>
       <View style={styles.data}>
         <MyText style={styles.dataText}>
-          {sessions
+          {sessions[0]
             ? `${sessions[0].value} ${sessions[0].value > 1 ? "Sessions" : "Session"} Today`
             : "No Data"}
         </MyText>
       </View>
-      <View style={[styles.data, { flexDirection: "row" }]}>
-        <MyText style={styles.dataText}>
-          <Text style={{ marginRight: 10 }}>🔥</Text> 4 Days
+      <View style={[styles.data]}>
+        <MyText style={[styles.dataText, { flexDirection: "row" }]}>
+          <Text style={{ marginRight: 10 }}>🔥</Text> <Text>0 Days</Text>
         </MyText>
       </View>
     </MyView>

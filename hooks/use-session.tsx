@@ -1,4 +1,4 @@
-import { initializeDB } from "@/lib/db/db";
+import { useDatabase } from "@/context/database";
 import * as schema from "@/lib/db/schema";
 import {
   constructNow,
@@ -8,51 +8,62 @@ import {
   differenceInSeconds,
 } from "date-fns";
 import { eq, isNotNull } from "drizzle-orm";
+import { useState } from "react";
 
-type UseSessionProps = {
-  db: ReturnType<typeof initializeDB>["db"];
-};
+export function useSession() {
+  const [isLoading, setIsLoading] = useState(false);
+  const { db } = useDatabase();
 
-export function useSession({ db }: UseSessionProps) {
   const getActiveSession = async () => {
+    setIsLoading(true);
     const session = await db.query.settings.findFirst({
       where: isNotNull(schema.settings.activeSessionId),
     });
 
-    if (!session) return null;
+    if (!session) {
+      setIsLoading(false);
+      return null;
+    }
 
+    setIsLoading(false);
     return { sessionId: session.activeSessionId };
   };
 
   const startSession = async () => {
+    setIsLoading(true);
     const existingSession = await getActiveSession();
 
     if (existingSession) {
+      setIsLoading(false);
       return false;
     }
 
-    const dateKey = format(startOfToday(), "yyyy-MM-dd");
+    await db.transaction(async (tx) => {
+      const [session] = await tx
+        .insert(schema.sessions)
+        .values({
+          startTime: getTime(constructNow(new Date())),
+          date: format(startOfToday(), "yyyy-MM-dd"),
+        })
+        .returning({ id: schema.sessions.id })
+        .execute();
 
-    const [session] = await db
-      .insert(schema.sessions)
-      .values({
-        startTime: getTime(constructNow(new Date())),
-        date: dateKey,
-      })
-      .returning({ id: schema.sessions.id })
-      .execute();
+      await tx
+        .update(schema.settings)
+        .set({ activeSessionId: session.id })
+        .execute();
+    });
 
-    await db
-      .update(schema.settings)
-      .set({ activeSessionId: session.id })
-      .execute();
+    setIsLoading(false);
     return true;
   };
 
   const endSession = async () => {
+    setIsLoading(true);
     const currentActiveSession = await getActiveSession();
 
     if (!currentActiveSession) {
+      setIsLoading(false);
       return false;
     }
 
@@ -61,22 +72,27 @@ export function useSession({ db }: UseSessionProps) {
     });
 
     if (!session) {
+      setIsLoading(false);
       return false;
     }
 
-    const endTime = getTime(constructNow(new Date()));
-    const duration = differenceInSeconds(endTime, session.startTime);
+    await db.transaction(async (tx) => {
+      const endTime = getTime(constructNow(new Date()));
+      const duration = differenceInSeconds(endTime, session.startTime);
 
-    await db
-      .update(schema.sessions)
-      .set({ endTime, duration })
-      .where(eq(schema.sessions.id, session.id))
-      .execute();
-    await db.update(schema.settings).set({ activeSessionId: null }).execute();
+      await tx
+        .update(schema.sessions)
+        .set({ endTime, duration })
+        .where(eq(schema.sessions.id, session.id));
+      await tx.update(schema.settings).set({ activeSessionId: null });
+    });
+
+    setIsLoading(false);
     return true;
   };
 
   return {
+    isLoading,
     getActiveSession,
     startSession,
     endSession,

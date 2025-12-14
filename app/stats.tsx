@@ -8,7 +8,7 @@ export default function History() {
     <MyView style={styles.container}>
       <SafeAreaView>
         <View style={styles.welcome}>
-          <MyText>History.</MyText>
+          <MyText>Stats.</MyText>
         </View>
       </SafeAreaView>
     </MyView>
