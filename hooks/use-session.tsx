@@ -91,10 +91,27 @@ export function useSession() {
     return true;
   };
 
+  const setDailyGoalMinutes = async (duration: number = 120) => {
+    setIsLoading(true);
+    const settings = await db.query.settings.findFirst();
+
+    if (!settings) {
+      await db.insert(schema.settings).values({ dailyGoalMinutes: duration });
+      setIsLoading(false);
+      return true;
+    }
+
+    await db.update(schema.settings).set({ dailyGoalMinutes: duration });
+
+    setIsLoading(false);
+    return true;
+  };
+
   return {
     isLoading,
     getActiveSession,
     startSession,
     endSession,
+    setDailyGoalMinutes,
   };
 }
