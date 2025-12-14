@@ -1,39 +1,46 @@
-import { MyText, MyView } from "@/components/defaults";
-import { size } from "@/constants/sizes";
+import { MyView } from "@/components/defaults";
 import { theme } from "@/constants/theme";
-import { StyleSheet, View, Text } from "react-native";
-import { format, startOfToday } from "date-fns";
+import { StyleSheet, View } from "react-native";
+import TimerDisplay from "@/components/timer-display";
+import { CircularProgressBar } from "@/components/ui/progress-bar";
+import { TextButton } from "@/components/ui/button";
+import { useLiveQuery } from "drizzle-orm/expo-sqlite";
+import { useDatabase } from "@/context/database";
+import { isNotNull } from "drizzle-orm";
+import * as schema from "@/lib/db/schema";
+import TodaySessions from "@/components/number-of-sessions";
 
 export default function Index() {
+  const { db } = useDatabase();
+  const { data } = useLiveQuery(
+    db.query.settings.findFirst({
+      where: isNotNull(schema.settings.activeSessionId),
+    }),
+  );
+
   return (
     <MyView style={styles.container}>
       <View style={styles.welcomeSec}>
         <View style={styles.welcome}>
-          <MyText
-            style={{
-              color: "white",
-              fontSize: size.text.xl,
-              fontWeight: "bold",
-            }}
-          >
-            Welcome back, 👋🏽
-          </MyText>
-          <MyText style={{ color: theme.text }}>abu@abu.com</MyText>
-          <MyText
-            style={{
-              color: "white",
-              fontSize: size.text.base,
-              marginTop: 20,
-            }}
-          >
-            Today: {format(startOfToday(), "dd MMM yyyy")}
-          </MyText>
+          <TimerDisplay />
+
+          <View style={{ marginTop: 50 }}>
+            <CircularProgressBar />
+          </View>
+
+          <View style={{ marginTop: 50 }}>
+            {!data ? (
+              <TextButton>Start Focus</TextButton>
+            ) : (
+              <TextButton backgroundColor={theme.danger}>Stop</TextButton>
+            )}
+          </View>
+
+          <View style={{ marginTop: 80 }}>
+            <TodaySessions />
+          </View>
         </View>
       </View>
-      <View style={[styles.welcome]}>{/*{ Dont Know }*/}</View>
-      <Text style={{ margin: 20, color: theme.text }}>
-        Well This is frustrating!!!
-      </Text>
     </MyView>
   );
 }
@@ -46,7 +53,7 @@ const styles = StyleSheet.create({
     paddingBlock: 20,
     borderBottomStartRadius: 25,
     borderBottomEndRadius: 25,
-    backgroundColor: theme.primary,
+    backgroundColor: theme.background,
   },
   welcome: {
     // paddingBlock: 20,

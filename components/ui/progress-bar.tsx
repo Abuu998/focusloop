@@ -6,10 +6,12 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 import { useEffect } from "react";
+import { size } from "@/constants/sizes";
+import { theme } from "@/constants/theme";
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 type CircularProgressBarProps = {
-  progress: number;
+  progress?: number;
   radius?: number | undefined;
   strokeWidth?: number | undefined;
   backgroundColor?: string | undefined;
@@ -17,10 +19,10 @@ type CircularProgressBarProps = {
 };
 
 export function CircularProgressBar({
-  progress = 0.45,
-  radius = 100,
+  progress = 67,
+  radius = 80,
   strokeWidth = 10,
-  backgroundColor = "#E0E0E0",
+  backgroundColor = theme.textMuted,
   duration = 1000, // Animation duration in ms
 }: CircularProgressBarProps) {
   const circumference = 2 * Math.PI * radius;
@@ -57,7 +59,7 @@ export function CircularProgressBar({
           cy={radius}
           r={radius - strokeWidth / 2}
           fill="transparent"
-          stroke={progress / 100 >= 0.5 ? "green" : "red"}
+          stroke={theme.accent}
           strokeWidth={strokeWidth}
           strokeDasharray={circumference}
           animatedProps={animatedProps}
@@ -67,11 +69,11 @@ export function CircularProgressBar({
       </Svg>
       <View style={styles.textContainer}>
         <View>
-          <Text style={{ color: "white", fontSize: 55, fontWeight: "bold" }}>
-            {`${progress.toLocaleString(undefined)}`}
+          <Text style={styles.progressText}>
+            {`${progress.toLocaleString(undefined)}%`}
           </Text>
-          <Text style={{ color: "grey", fontSize: 16, textAlign: "center" }}>
-            Steps
+          <Text style={{ color: theme.textMuted, textAlign: "center" }}>
+            of goal
           </Text>
         </View>
       </View>
@@ -90,8 +92,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   progressText: {
-    fontSize: 20,
+    color: theme.textPrimary,
+    fontSize: size.text.x3l,
     fontWeight: "bold",
-    color: "white",
   },
 });

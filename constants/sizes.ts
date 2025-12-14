@@ -11,7 +11,7 @@ export const size = {
     lg: 20,
     xl: 24,
     x2l: 30,
-    x3l: 30,
-    x4l: 30,
+    x3l: 36,
+    x4l: 42,
   },
 };

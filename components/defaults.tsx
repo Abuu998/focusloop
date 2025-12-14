@@ -18,7 +18,7 @@ const styles = StyleSheet.create({
     backgroundColor: theme.background,
   },
   text: {
-    color: theme.text,
+    color: theme.textPrimary,
     fontSize: size.text.base,
   },
 });
