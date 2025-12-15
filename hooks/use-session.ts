@@ -91,6 +91,20 @@ export function useSession() {
     return true;
   };
 
+  const getSessionsTotalTimeTodayInSeconds = async () => {
+    const sessions = await db.query.sessions.findMany({
+      where: eq(schema.sessions.date, format(startOfToday(), "yyyy-MM-dd")),
+    });
+
+    const totalSessionsDuration = sessions
+      .filter((session) => session.endTime === null)
+      .reduce((acc, session) => {
+        return acc + (session.duration ?? 0);
+      }, 0);
+
+    return totalSessionsDuration;
+  };
+
   const setDailyGoalMinutes = async (duration: number = 120) => {
     setIsLoading(true);
     const settings = await db.query.settings.findFirst();
@@ -113,5 +127,6 @@ export function useSession() {
     startSession,
     endSession,
     setDailyGoalMinutes,
+    getSessionsTotalTimeTodayInSeconds,
   };
 }

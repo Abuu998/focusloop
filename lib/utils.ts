@@ -17,3 +17,13 @@ export const getFormattedTimeDiff = (
   );
   return format(dateWithoutTimezoneDiff, "HH:mm:ss");
 };
+
+export const getProgress = (total: number, partial: number) => {
+  const percent = Math.round((partial * 100) / total);
+  return percent;
+};
+
+export const getFormattedProgress = (total: number, partial: number) => {
+  const percent = getProgress(total, partial);
+  return `${percent}%`;
+};

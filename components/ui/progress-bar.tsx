@@ -8,13 +8,13 @@ import Animated, {
 import { useEffect } from "react";
 import { size } from "@/constants/sizes";
 import { theme } from "@/constants/theme";
-import { useLiveQuery } from "drizzle-orm/expo-sqlite";
-import { useDatabase } from "@/context/database";
-import { getMinutes } from "date-fns";
+import { getFormattedProgress, getProgress } from "@/lib/utils";
+import { secondsToMinutes } from "date-fns";
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 type CircularProgressBarProps = {
-  current?: number;
+  goal: number;
+  totalTime: number;
   radius?: number | undefined;
   strokeWidth?: number | undefined;
   backgroundColor?: string | undefined;
@@ -22,7 +22,8 @@ type CircularProgressBarProps = {
 };
 
 export function CircularProgressBar({
-  current = 67,
+  goal,
+  totalTime,
   radius = 80,
   strokeWidth = 10,
   backgroundColor = theme.textMuted,
@@ -30,18 +31,15 @@ export function CircularProgressBar({
 }: CircularProgressBarProps) {
   const circumference = 2 * Math.PI * radius;
   const animatedProgress = useSharedValue(0);
-  const { db } = useDatabase();
-  const { data: settings } = useLiveQuery(db.query.settings.findFirst());
-  const totalMinutes = settings?.dailyGoalMinutes
-    ? settings.dailyGoalMinutes
-    : 0;
-  const progress = Math.round((current * 100) / totalMinutes);
 
   useEffect(() => {
-    animatedProgress.value = withTiming(progress / 100, {
-      duration,
-    });
-  }, [progress]);
+    animatedProgress.value = withTiming(
+      getProgress(goal, secondsToMinutes(totalTime)) / 100,
+      {
+        duration,
+      },
+    );
+  }, [totalTime]);
 
   const animatedProps = useAnimatedProps(() => {
     const strokeDashoffset = circumference * (1 - animatedProgress.value);
@@ -79,7 +77,7 @@ export function CircularProgressBar({
       <View style={styles.textContainer}>
         <View>
           <Text style={styles.progressText}>
-            {`${progress.toLocaleString(undefined)}%`}
+            {getFormattedProgress(goal, secondsToMinutes(totalTime))}
           </Text>
           <Text style={{ color: theme.textMuted, textAlign: "center" }}>
             of goal

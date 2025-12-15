@@ -2,36 +2,27 @@ import { StyleSheet, View } from "react-native";
 import { MyText } from "./defaults";
 import { theme } from "@/constants/theme";
 import { size } from "@/constants/sizes";
-import { useDatabase } from "@/context/database";
-import { useLiveQuery } from "drizzle-orm/expo-sqlite";
-import { isNotNull } from "drizzle-orm";
-import * as schema from "@/lib/db/schema";
-import { getFormattedTimeDiff } from "@/lib/utils";
+import { useActiveSessionQuery } from "@/hooks/queries/use-session";
+import { format, secondsToHours } from "date-fns";
 
 type Props = {
-  startTime: number;
-  endTime: number;
+  totalTime: number;
   runningTime: number;
 };
 
-export function TodaySessionsTotal({ startTime, endTime, runningTime }: Props) {
-  const { db } = useDatabase();
-  const { data } = useLiveQuery(
-    db.query.settings.findFirst({
-      where: isNotNull(schema.settings.activeSessionId),
-    }),
-  );
+export function TodaySessionsTotal({ totalTime, runningTime }: Props) {
+  const activeSession = useActiveSessionQuery();
 
   return (
     <View style={styles.container}>
       <View>
-        {!data?.activeSessionId ? (
+        {activeSession ? (
           <MyText style={[styles.text, styles.hours]}>
-            {getFormattedTimeDiff(startTime, runningTime)}
+            {format(runningTime, "HH:mm:ss")}
           </MyText>
         ) : (
           <MyText style={[styles.text, styles.hours]}>
-            {getFormattedTimeDiff(startTime, endTime)}
+            {format(secondsToHours(totalTime), "HH:mm:ss")}
           </MyText>
         )}
       </View>

@@ -2,8 +2,8 @@ import { MyText, MyView } from "@/components/defaults";
 import { LineSeparator } from "@/components/ui/separator";
 import { theme } from "@/constants/theme";
 import { StyleSheet, View } from "react-native";
-import { DailyGoal } from "../components/daily-goal";
-import { ResetAllData } from "@/components/reset-all-data";
+import { DailyGoal } from "@/components/settings/daily-goal";
+import { ResetAllData } from "@/components/settings/reset-all-data";
 
 export default function Profile() {
   return (

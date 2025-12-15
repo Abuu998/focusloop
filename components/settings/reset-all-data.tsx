@@ -1,7 +1,7 @@
 import { theme } from "@/constants/theme";
-import { TextButton } from "./ui/button";
+import { TextButton } from "../ui/button";
 import { View, StyleSheet, Alert } from "react-native";
-import { MyText } from "./defaults";
+import { MyText } from "../defaults";
 
 export function ResetAllData() {
   const confirmReset = () => {
