@@ -1,8 +1,8 @@
 import { useDatabase } from "@/context/database";
-import { and, count, eq, isNotNull, isNull } from "drizzle-orm";
+import { and, count, desc, eq, isNotNull, isNull } from "drizzle-orm";
 import { useLiveQuery } from "drizzle-orm/expo-sqlite";
 import * as schema from "@/lib/db/schema";
-import { format, startOfToday } from "date-fns";
+import { format, startOfToday, isSameDay } from "date-fns";
 import { Session } from "@/lib/db/schema";
 
 export function useActiveSessionQuery(): Session | null {
@@ -73,6 +73,44 @@ export function useGetNumberOfSessionsTodayQuery() {
       .select({ value: count() })
       .from(schema.sessions)
       .where(eq(schema.sessions.date, format(startOfToday(), "yyyy-MM-dd"))),
+  );
+
+  return sessions[0]?.value;
+}
+
+export function useGetSessionWithMostTimeQuery() {
+  const { db } = useDatabase();
+  const { data } = useLiveQuery(
+    db.query.sessions.findMany({
+      where: isNotNull(schema.sessions.endTime),
+      orderBy: desc(schema.sessions.duration),
+    }),
+  );
+  return data;
+}
+
+export function useGetSessionWithMostTimeTodayQuery() {
+  const { db } = useDatabase();
+  const { data } = useLiveQuery(
+    db.query.sessions.findMany({
+      where: and(
+        isNotNull(schema.sessions.endTime),
+        eq(schema.sessions.date, format(startOfToday(), "yyyy-MM-dd")),
+      ),
+      orderBy: desc(schema.sessions.duration),
+    }),
+  );
+  return data[0];
+}
+
+export function useGetStreak() {
+  const { db } = useDatabase();
+  const { data: sessions } = useLiveQuery(
+    db
+      .select({ value: count() })
+      .from(schema.sessions)
+      .where(eq(schema.sessions.date, format(startOfToday(), "yyyy-MM-dd")))
+      .groupBy(schema.sessions.date),
   );
 
   return sessions[0]?.value;

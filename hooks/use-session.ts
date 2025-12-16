@@ -101,6 +101,19 @@ export function useSession() {
     return totalSessionsDuration;
   };
 
+  const getDailyGoalMinutes = async () => {
+    setIsLoading(true);
+    const settings = await db.query.settings.findFirst();
+
+    if (!settings) {
+      setIsLoading(false);
+      return null;
+    }
+
+    setIsLoading(false);
+    return true;
+  };
+
   const setDailyGoalMinutes = async (duration: number = 120) => {
     setIsLoading(true);
     const settings = await db.query.settings.findFirst();
@@ -122,6 +135,7 @@ export function useSession() {
     getActiveSession,
     startSession,
     endSession,
+    getDailyGoalMinutes,
     setDailyGoalMinutes,
     getSessionsTotalTimeTodayInSeconds,
   };

@@ -6,10 +6,29 @@ import { TextButton } from "@/components/ui/button";
 import TodaySessions from "@/components/number-of-sessions";
 import { useActiveSessionQuery } from "@/hooks/queries/use-session";
 import { useSession } from "@/hooks/use-session";
+import { useEffect } from "react";
 
 export default function Index() {
   const activeSession = useActiveSessionQuery();
-  const { startSession, endSession, isLoading } = useSession();
+  const {
+    startSession,
+    endSession,
+    isLoading,
+    setDailyGoalMinutes,
+    getDailyGoalMinutes,
+  } = useSession();
+
+  useEffect(() => {
+    async function func() {
+      const dailyGoalMinutes = await getDailyGoalMinutes();
+
+      if (!dailyGoalMinutes) {
+        await setDailyGoalMinutes();
+      }
+    }
+
+    func();
+  }, []);
 
   return (
     <MyView style={styles.container}>
