@@ -2,27 +2,22 @@ import { theme } from "@/constants/theme";
 import { View, StyleSheet } from "react-native";
 import { MyText } from "./defaults";
 import { size } from "@/constants/sizes";
-import { format, startOfToday } from "date-fns";
+import { format, secondsToMilliseconds, startOfToday } from "date-fns";
 import { TodaySessionsTotal } from "./today-sessions-total";
 import { CircularProgressBar } from "./ui/progress-bar";
 import { useTimer } from "@/hooks/use-timer";
 import {
   useActiveSessionQuery,
-  useSessionQuery,
   useSettingsQuery,
-  useTotalSessionsTimeQuery,
+  useTotalSessionsTimeTodayQuery,
 } from "@/hooks/queries/use-session";
+import { addTimeFromDuration } from "@/lib/utils";
 
 export default function TimerDisplay() {
-  const totalTimeSessions = useTotalSessionsTimeQuery();
-  const activeSession = useActiveSessionQuery();
+  const totalTimeSessions = useTotalSessionsTimeTodayQuery();
   const settings = useSettingsQuery();
-  const session = useSessionQuery({
-    id: activeSession ? activeSession : "",
-  });
-  const { runningTime } = useTimer({
-    startTime: session?.startTime,
-  });
+  const session = useActiveSessionQuery();
+  const duration = useTimer(session?.startTime as number);
 
   return (
     <>
@@ -33,16 +28,16 @@ export default function TimerDisplay() {
         </MyText>
         <TodaySessionsTotal
           totalTime={totalTimeSessions}
-          runningTime={activeSession ? runningTime : 0}
+          runningTime={duration}
         />
       </View>
       <View style={{ marginTop: 50 }}>
         <CircularProgressBar
           goal={settings?.dailyGoalMinutes as number}
           totalTime={
-            activeSession
-              ? totalTimeSessions + runningTime / 1000
-              : totalTimeSessions
+            session
+              ? addTimeFromDuration(totalTimeSessions, duration)
+              : secondsToMilliseconds(totalTimeSessions)
           }
         />
       </View>

@@ -3,26 +3,36 @@ import { MyText } from "./defaults";
 import { theme } from "@/constants/theme";
 import { size } from "@/constants/sizes";
 import { useActiveSessionQuery } from "@/hooks/queries/use-session";
-import { format, secondsToHours } from "date-fns";
+import { Duration, intervalToDuration, secondsToMilliseconds } from "date-fns";
+import { addTimeFromDuration, getFormatedDuration } from "@/lib/utils";
 
 type Props = {
   totalTime: number;
-  runningTime: number;
+  runningTime: Duration;
 };
 
 export function TodaySessionsTotal({ totalTime, runningTime }: Props) {
   const activeSession = useActiveSessionQuery();
+  const totalT = intervalToDuration({
+    start: 0,
+    end: secondsToMilliseconds(totalTime),
+  });
 
   return (
     <View style={styles.container}>
       <View>
         {activeSession ? (
           <MyText style={[styles.text, styles.hours]}>
-            {format(runningTime, "HH:mm:ss")}
+            {getFormatedDuration(
+              intervalToDuration({
+                start: 0,
+                end: addTimeFromDuration(totalTime, runningTime),
+              }),
+            )}
           </MyText>
         ) : (
           <MyText style={[styles.text, styles.hours]}>
-            {format(secondsToHours(totalTime), "HH:mm:ss")}
+            {getFormatedDuration(totalT)}
           </MyText>
         )}
       </View>

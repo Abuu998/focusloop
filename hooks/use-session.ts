@@ -45,13 +45,9 @@ export function useSession() {
           startTime: getTime(constructNow(new Date())),
           date: format(startOfToday(), "yyyy-MM-dd"),
         })
-        .returning({ id: schema.sessions.id })
-        .execute();
+        .returning({ id: schema.sessions.id });
 
-      await tx
-        .update(schema.settings)
-        .set({ activeSessionId: session.id })
-        .execute();
+      await tx.update(schema.settings).set({ activeSessionId: session.id });
     });
 
     setIsLoading(false);

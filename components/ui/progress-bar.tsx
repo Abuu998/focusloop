@@ -9,7 +9,7 @@ import { useEffect } from "react";
 import { size } from "@/constants/sizes";
 import { theme } from "@/constants/theme";
 import { getFormattedProgress, getProgress } from "@/lib/utils";
-import { secondsToMinutes } from "date-fns";
+import { millisecondsToMinutes } from "date-fns";
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 type CircularProgressBarProps = {
@@ -34,7 +34,7 @@ export function CircularProgressBar({
 
   useEffect(() => {
     animatedProgress.value = withTiming(
-      getProgress(goal, secondsToMinutes(totalTime)) / 100,
+      getProgress(goal, millisecondsToMinutes(totalTime)) / 100,
       {
         duration,
       },
@@ -77,7 +77,7 @@ export function CircularProgressBar({
       <View style={styles.textContainer}>
         <View>
           <Text style={styles.progressText}>
-            {getFormattedProgress(goal, secondsToMinutes(totalTime))}
+            {getFormattedProgress(goal, millisecondsToMinutes(totalTime))}
           </Text>
           <Text style={{ color: theme.textMuted, textAlign: "center" }}>
             of goal

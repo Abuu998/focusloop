@@ -1,28 +1,16 @@
-import { useDatabase } from "@/context/database";
-import { useLiveQuery } from "drizzle-orm/expo-sqlite";
-import * as schema from "@/lib/db/schema";
-import { format, startOfToday } from "date-fns";
-import { count, eq } from "drizzle-orm";
 import { MyText, MyView } from "./defaults";
 import { View, StyleSheet, Text } from "react-native";
 import { theme } from "@/constants/theme";
+import { useGetNumberOfSessionsTodayQuery } from "@/hooks/queries/use-session";
 
 export default function TodaySessions() {
-  const { db } = useDatabase();
-  const { data: sessions } = useLiveQuery(
-    db
-      .select({ value: count() })
-      .from(schema.sessions)
-      .where(eq(schema.sessions.date, format(startOfToday(), "yyyy-MM-dd"))),
-  );
+  const sessionsToday = useGetNumberOfSessionsTodayQuery();
 
   return (
     <MyView style={styles.container}>
       <View style={styles.data}>
         <MyText style={styles.dataText}>
-          {sessions[0]
-            ? `${sessions[0].value} ${sessions[0].value > 1 ? "Sessions" : "Session"} Today`
-            : "No Data"}
+          {`${sessionsToday} ${sessionsToday > 1 ? "Sessions" : "Session"} Today`}
         </MyText>
       </View>
       <View style={[styles.data]}>

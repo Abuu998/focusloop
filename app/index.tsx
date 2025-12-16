@@ -2,21 +2,14 @@ import { MyView } from "@/components/defaults";
 import { theme } from "@/constants/theme";
 import { StyleSheet, View } from "react-native";
 import TimerDisplay from "@/components/timer-display";
-import { CircularProgressBar } from "@/components/ui/progress-bar";
 import { TextButton } from "@/components/ui/button";
-import { useLiveQuery } from "drizzle-orm/expo-sqlite";
-import { useDatabase } from "@/context/database";
-import { isNotNull } from "drizzle-orm";
-import * as schema from "@/lib/db/schema";
 import TodaySessions from "@/components/number-of-sessions";
+import { useActiveSessionQuery } from "@/hooks/queries/use-session";
+import { useSession } from "@/hooks/use-session";
 
 export default function Index() {
-  const { db } = useDatabase();
-  const { data } = useLiveQuery(
-    db.query.settings.findFirst({
-      where: isNotNull(schema.settings.activeSessionId),
-    }),
-  );
+  const activeSession = useActiveSessionQuery();
+  const { startSession, endSession, isLoading } = useSession();
 
   return (
     <MyView style={styles.container}>
@@ -24,10 +17,14 @@ export default function Index() {
         <View style={styles.welcome}>
           <TimerDisplay />
           <View style={{ marginTop: 50 }}>
-            {!data?.activeSessionId ? (
-              <TextButton>Start Focus</TextButton>
+            {!activeSession ? (
+              <TextButton onPress={startSession}>
+                {isLoading ? "Starting" : "Start"} Focus
+              </TextButton>
             ) : (
-              <TextButton backgroundColor={theme.danger}>Stop</TextButton>
+              <TextButton onPress={endSession} backgroundColor={theme.danger}>
+                {isLoading ? "Stopping" : "Stop"}
+              </TextButton>
             )}
           </View>
 
