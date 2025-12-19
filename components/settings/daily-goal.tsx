@@ -5,24 +5,17 @@ import Slider from "@react-native-community/slider";
 import { useSession } from "@/hooks/use-session";
 import { useLiveQuery } from "drizzle-orm/expo-sqlite";
 import { useDatabase } from "@/context/database";
-import { useEffect } from "react";
 
 export function DailyGoal() {
   const { db } = useDatabase();
   const { data } = useLiveQuery(db.query.settings.findFirst());
   const { isLoading, setDailyGoalMinutes } = useSession();
 
-  useEffect(() => {
-    if (!data?.dailyGoalMinutes) {
-      setDailyGoalMinutes();
-    }
-  }, [data?.dailyGoalMinutes]);
-
   return (
     <View style={styles.container}>
       <MyText style={styles.sectionTitle}>Daily Goal:</MyText>
       <MyText style={styles.sectionValue}>
-        [ {data?.dailyGoalMinutes} ] minutes
+        {data?.dailyGoalMinutes} minutes
       </MyText>
       <Slider
         style={{ width: "auto", height: 25, zIndex: 100 }}

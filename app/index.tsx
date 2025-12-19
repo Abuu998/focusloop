@@ -21,12 +21,10 @@ export default function Index() {
   useEffect(() => {
     async function func() {
       const dailyGoalMinutes = await getDailyGoalMinutes();
-
       if (!dailyGoalMinutes) {
         await setDailyGoalMinutes();
       }
     }
-
     func();
   }, []);
 

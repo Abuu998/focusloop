@@ -14,6 +14,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: theme.border,
     borderRadius: 20,
-    backgroundColor: theme.secondary,
+    backgroundColor: theme.surfaceSecondary,
   },
 });

@@ -11,6 +11,7 @@ export default function Profile() {
       <View style={styles.wrapper}>
         <MyText style={styles.screenTitle}>Settings</MyText>
         <LineSeparator />
+        {/* TODO: Change slider to counter to ease of use and not to make many database calls */}
         <DailyGoal />
         <ResetAllData />
       </View>
