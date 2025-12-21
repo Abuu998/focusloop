@@ -1,16 +1,19 @@
 import { MyText, MyView } from "@/components/defaults";
 import { theme } from "@/constants/theme";
-import { StyleSheet, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { StyleSheet, ScrollView } from "react-native";
+import { LineSeparator } from "@/components/ui/separator";
+import { TodayVsYesterday } from "@/components/stats/today-vs-yesterday";
+import LastSevenDays from "@/components/stats/last-week";
 
-export default function History() {
+export default function Stats() {
   return (
     <MyView style={styles.container}>
-      <SafeAreaView>
-        <View style={styles.welcome}>
-          <MyText>Stats.</MyText>
-        </View>
-      </SafeAreaView>
+      <ScrollView style={styles.wrapper}>
+        <MyText style={styles.screenTitle}>Stats</MyText>
+        <LineSeparator />
+        <TodayVsYesterday />
+        <LastSevenDays />
+      </ScrollView>
     </MyView>
   );
 }
@@ -18,12 +21,26 @@ export default function History() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    paddingTop: 20,
   },
-  welcome: {
+  wrapper: {
     margin: 20,
-    padding: 20,
-    borderWidth: 1,
-    borderColor: theme.border,
+    paddingBlock: 20,
     borderRadius: 8,
+  },
+  screenTitle: {
+    fontSize: 24,
+    fontWeight: "bold",
+    marginBottom: 10,
+    color: theme.textPrimary,
+  },
+  sectionTitle: {
+    fontSize: 18,
+    fontWeight: "semibold",
+    marginTop: 20,
+    marginBottom: 10,
+    color: theme.textMuted,
+    textTransform: "uppercase",
+    letterSpacing: 1,
   },
 });

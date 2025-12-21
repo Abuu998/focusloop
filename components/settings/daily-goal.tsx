@@ -48,6 +48,8 @@ const styles = StyleSheet.create({
     marginTop: 20,
     marginBottom: 10,
     color: theme.textMuted,
+    textTransform: "uppercase",
+    letterSpacing: 1,
   },
   sectionValue: {
     fontSize: 16,

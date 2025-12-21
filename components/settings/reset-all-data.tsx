@@ -48,6 +48,8 @@ const styles = StyleSheet.create({
     marginTop: 20,
     marginBottom: 10,
     color: theme.danger,
+    textTransform: "uppercase",
+    letterSpacing: 1,
   },
   resetAllButton: {
     alignSelf: "flex-start",

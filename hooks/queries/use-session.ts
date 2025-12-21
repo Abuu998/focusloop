@@ -2,7 +2,7 @@ import { useDatabase } from "@/context/database";
 import { and, count, desc, eq, isNotNull, isNull } from "drizzle-orm";
 import { useLiveQuery } from "drizzle-orm/expo-sqlite";
 import * as schema from "@/lib/db/schema";
-import { format, startOfToday, isSameDay } from "date-fns";
+import { format, startOfToday, isSameDay, startOfYesterday } from "date-fns";
 import { Session } from "@/lib/db/schema";
 
 export function useActiveSessionQuery(): Session | null {
@@ -57,6 +57,23 @@ export function useTotalSessionsTimeTodayQuery() {
       where: and(
         isNotNull(schema.sessions.endTime),
         eq(schema.sessions.date, format(startOfToday(), "yyyy-MM-dd")),
+      ),
+    }),
+  );
+
+  return data.reduce(
+    (totalTime, session) => totalTime + (session.duration || 0),
+    0,
+  );
+}
+
+export function useTotalTimeYesterdayQuery() {
+  const { db } = useDatabase();
+  const { data } = useLiveQuery(
+    db.query.sessions.findMany({
+      where: and(
+        isNotNull(schema.sessions.endTime),
+        eq(schema.sessions.date, format(startOfYesterday(), "yyyy-MM-dd")),
       ),
     }),
   );

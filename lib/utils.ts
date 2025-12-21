@@ -3,9 +3,7 @@ import {
   DateArg,
   differenceInMilliseconds,
   Duration,
-  format,
   hoursToMilliseconds,
-  intervalToDuration,
   minutesToMilliseconds,
   secondsToMilliseconds,
 } from "date-fns";
@@ -16,8 +14,12 @@ export const getTimeDiff = (start: DateArg<Date>, end: DateArg<Date>) => {
   return dateWithoutTimezoneDiff;
 };
 
-export const getFormatedDuration = (duration: Duration) => {
-  return `${zeroPad(duration.hours || 0)}:${zeroPad(duration.minutes || 0)}:${zeroPad(duration.seconds || 0)}`;
+export const getFormatedDuration = (
+  duration: Duration,
+  delimiter: "h" | ":" = ":",
+  withSeconds: boolean = true,
+) => {
+  return `${zeroPad(duration.hours || 0)}${delimiter === "h" ? "h" : ":"}${zeroPad(duration.minutes || 0)}${delimiter === "h" ? "m" : withSeconds ? ":" : ""}${withSeconds ? zeroPad(duration.seconds || 0) : ""}`;
 };
 
 export const addTimeFromDuration = (time: number, duration: Duration) => {
