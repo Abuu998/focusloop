@@ -3,7 +3,8 @@ import { theme } from "@/constants/theme";
 import { StyleSheet, ScrollView } from "react-native";
 import { LineSeparator } from "@/components/ui/separator";
 import { TodayVsYesterday } from "@/components/stats/today-vs-yesterday";
-import LastSevenDays from "@/components/stats/last-week";
+import { LastSevenDays } from "@/components/stats/last-week";
+import { Highlights } from "@/components/stats/highlights";
 
 export default function Stats() {
   return (
@@ -13,6 +14,7 @@ export default function Stats() {
         <LineSeparator />
         <TodayVsYesterday />
         <LastSevenDays />
+        <Highlights />
       </ScrollView>
     </MyView>
   );

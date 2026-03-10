@@ -4,7 +4,7 @@
     "slug": "focusloop",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/images/focusloop.png",
     "scheme": "focusloop",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
@@ -14,9 +14,9 @@
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#163832",
-        "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
-        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+        "foregroundImage": "./assets/images/focusloop.png",
+        "backgroundImage": "./assets/images/focusloop.png",
+        "monochromeImage": "./assets/images/focusloop.png"
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
@@ -31,7 +31,7 @@
       [
         "expo-splash-screen",
         {
-          "image": "./assets/images/splash-icon.png",
+          "image": "./assets/images/focusloop.png",
           "imageWidth": 200,
           "resizeMode": "contain",
           "backgroundColor": "#0B2B26",

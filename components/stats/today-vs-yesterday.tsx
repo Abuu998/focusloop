@@ -1,5 +1,5 @@
 import { theme } from "@/constants/theme";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import { MyText } from "../defaults";
 import {
   useActiveSessionQuery,
@@ -21,6 +21,7 @@ export function TodayVsYesterday() {
   const activeSession = useActiveSessionQuery();
   const duration = useTimer(activeSession?.startTime as number);
 
+  const yesterDayTotalInMilli = secondsToMilliseconds(totalYesterday);
   const totalDuration = activeSession
     ? intervalToDuration({
         start: 0,
@@ -31,12 +32,14 @@ export function TodayVsYesterday() {
         end: secondsToMilliseconds(totalTimeSessions),
       });
 
-  const diffFromToday =
-    addTimeFromDuration(totalTimeSessions, duration) - totalYesterday;
+  const diffFromToday = Math.abs(
+    addTimeFromDuration(0, totalDuration) - yesterDayTotalInMilli,
+  );
   const minDiff =
-    addTimeFromDuration(totalTimeSessions, duration) > totalYesterday
+    addTimeFromDuration(totalTimeSessions, duration) > yesterDayTotalInMilli
       ? "greater"
-      : addTimeFromDuration(totalTimeSessions, duration) === totalYesterday
+      : addTimeFromDuration(totalTimeSessions, duration) ===
+          yesterDayTotalInMilli
         ? "equal"
         : "less";
 
@@ -61,7 +64,7 @@ export function TodayVsYesterday() {
             {getFormatedDuration(
               intervalToDuration({
                 start: 0,
-                end: secondsToMilliseconds(totalYesterday),
+                end: yesterDayTotalInMilli,
               }),
             )}
           </MyText>

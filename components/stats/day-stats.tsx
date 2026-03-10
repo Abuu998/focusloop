@@ -1,31 +1,30 @@
-import { Session } from "@/lib/db/schema";
 import { StyleSheet, View } from "react-native";
 import { MyText } from "../defaults";
 import { MyBar } from "./bar";
 import { useSettingsQuery } from "@/hooks/queries/use-session";
 import {
-  constructNow,
   secondsToMinutes,
   format,
   intervalToDuration,
   secondsToMilliseconds,
 } from "date-fns";
 import { getFormatedDuration } from "@/lib/utils";
+import { SessionData } from "./last-week";
 
 type DayStatsProps = React.ComponentProps<typeof View> & {
-  stats: Session;
+  stats: SessionData;
 };
 
-export default function DayStats({ stats }: DayStatsProps) {
+export function DayStats({ stats }: DayStatsProps) {
   const settings = useSettingsQuery();
   const percent = Math.round(
-    ((secondsToMinutes(stats.duration as number) * 100) /
+    ((secondsToMinutes(stats.totalDuration) * 100) /
       settings?.dailyGoalMinutes!) as number,
   );
-  const day = format(new Date(stats.date), "EEEE");
+  const day = format(new Date(stats.date), "EEE");
   const duration = intervalToDuration({
     start: 0,
-    end: secondsToMilliseconds(stats.duration as number),
+    end: secondsToMilliseconds(stats.totalDuration),
   });
   return (
     <View style={styles.card}>

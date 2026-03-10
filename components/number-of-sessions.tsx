@@ -3,13 +3,13 @@ import { View, StyleSheet, Text } from "react-native";
 import { theme } from "@/constants/theme";
 import {
   useGetNumberOfSessionsTodayQuery,
-  useGetSessionWithMostTimeTodayQuery,
+  useGetSessionWithMostTimeQuery,
 } from "@/hooks/queries/use-session";
 import { secondsToMinutes } from "date-fns";
 
 export default function TodaySessions() {
   const sessionsToday = useGetNumberOfSessionsTodayQuery();
-  const topSessionToday = useGetSessionWithMostTimeTodayQuery();
+  const topSessionToday = useGetSessionWithMostTimeQuery();
 
   return (
     <MyView style={styles.container}>

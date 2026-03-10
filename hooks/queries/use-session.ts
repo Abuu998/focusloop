@@ -2,7 +2,7 @@ import { useDatabase } from "@/context/database";
 import { and, count, desc, eq, isNotNull, isNull } from "drizzle-orm";
 import { useLiveQuery } from "drizzle-orm/expo-sqlite";
 import * as schema from "@/lib/db/schema";
-import { format, startOfToday, isSameDay, startOfYesterday } from "date-fns";
+import { format, startOfToday, startOfYesterday } from "date-fns";
 import { Session } from "@/lib/db/schema";
 
 export function useActiveSessionQuery(): Session | null {
@@ -25,7 +25,7 @@ export function useSettingsQuery() {
   return data;
 }
 
-export function useSessionQuery(sessionId: string) {
+export function useSessionQuery(sessionId: string): Session | null {
   const { db } = useDatabase();
   const { data } = useLiveQuery(
     db.query.sessions.findFirst({
@@ -95,7 +95,7 @@ export function useGetNumberOfSessionsTodayQuery() {
   return sessions[0]?.value;
 }
 
-export function useGetSessionWithMostTimeQuery() {
+export function useGetSessionWithMostTimeQuery(): Session {
   const { db } = useDatabase();
   const { data } = useLiveQuery(
     db.query.sessions.findMany({
@@ -103,10 +103,10 @@ export function useGetSessionWithMostTimeQuery() {
       orderBy: desc(schema.sessions.duration),
     }),
   );
-  return data;
+  return data[0];
 }
 
-export function useGetSessionWithMostTimeTodayQuery() {
+export function useGetSessionWithMostTimeTodayQuery(): Session {
   const { db } = useDatabase();
   const { data } = useLiveQuery(
     db.query.sessions.findMany({
